@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>July 20, 2026 — SPP West generation by fuel</title>
+<style>
+:root{--orange:#F47920;--blue:#185FA5;--gray:#888780;--ink:#1c1b19;--soft:#4a4844;--rule:#e2e0dc;
+--bg:#fff;--bgs:#f7f6f4;--open:#c0562a;--warn:#b8860b;
+--ao-gray:#58595B;
+--sans:"Helvetica Neue",Helvetica,Arial,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 90px}
+.mast{text-align:center;padding:34px 0 0;margin-bottom:30px}
+.logo{width:152px;height:auto;display:block;margin:0 auto 26px}
+.kicker{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gray);margin:0 0 15px;font-weight:700}
+.kicker::before,.kicker::after{content:"";display:inline-block;width:26px;height:1px;background:var(--rule);vertical-align:middle;margin:0 11px}
+h1{font-size:40px;line-height:1.02;margin:0;font-weight:800;letter-spacing:-.032em;color:var(--ink);max-width:15ch;margin-inline:auto}
+.dateline{font-family:var(--sans);font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--orange);font-weight:700;margin:17px 0 0}
+.mast::after{content:"";display:block;width:100%;height:3px;background:var(--orange);margin-top:26px}
+
+.transport{position:sticky;top:0;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);z-index:15;padding:13px 0 10px;border-bottom:2px solid var(--ao-gray);margin-bottom:0}
+.clockrow{display:flex;align-items:baseline;gap:13px;flex-wrap:wrap;margin-bottom:8px}
+.clock{font-family:var(--sans);font-feature-settings:"tnum" 1;font-size:31px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.status{font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:2px;border:1.5px solid currentColor}
+.s-n{color:var(--gray)}.s-a{color:var(--warn)}.s-e{color:#fff;background:#9e2b1e;border-color:#9e2b1e}.s-e2{color:#fff;background:#c0562a;border-color:#c0562a}.s-e1{color:#fff;background:#d98324;border-color:#d98324}
+.jumps{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.jump{font-family:var(--sans);font-size:10px;letter-spacing:.04em;padding:5px 9px;border:1px solid var(--rule);
+border-radius:2px;background:var(--bg);cursor:pointer;color:var(--soft);white-space:nowrap;
+transition:border-color .12s,color .12s,background .12s;display:flex;gap:6px;align-items:baseline}
+.jump b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.jump:hover{border-color:var(--orange);color:var(--ink)}
+.jump.on{background:var(--ao-gray);border-color:var(--ao-gray);color:#fff}
+.jump.on b{color:#fff}
+.jump[data-lvl="e3"] b{color:#9e2b1e}
+.jump[data-lvl="e1"] b{color:#d98324}
+.jump.on b,.jump.on[data-lvl] b{color:#fff}
+.reads{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-top:none;margin:0 0 22px}
+.read{background:var(--bg);padding:13px 13px 12px}
+.read .k{font-family:var(--sans);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ao-gray);font-weight:700}
+.read .v{font-family:var(--sans);font-feature-settings:"tnum" 1;font-size:27px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:5px;letter-spacing:-.025em;line-height:1}
+.read .s{font-size:10.5px;color:var(--gray);margin-top:3px}
+.chartbox{border:1px solid var(--rule);position:relative;background:var(--bg)}
+.chartbox svg{cursor:crosshair;touch-action:pan-y}
+.chartbox svg text{font-family:var(--sans);font-weight:500;font-variant-numeric:tabular-nums}
+.chartbox svg text.axt{font-weight:700;letter-spacing:.14em}
+.tip{position:absolute;pointer-events:none;font-variant-numeric:tabular-nums;background:rgba(28,27,25,.95);color:#fff;
+border-radius:4px;padding:8px 10px;font-family:var(--sans);font-size:11px;line-height:1.5;
+white-space:nowrap;z-index:30;opacity:0;transition:opacity .08s;box-shadow:0 2px 10px rgba(0,0,0,.22)}
+.tip.on{opacity:1}
+.tip .th{color:#c9c6c0;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+.tip .r{display:flex;justify-content:space-between;gap:14px}
+.tip .r i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:5px}
+.tip .r b{font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 15px;padding:11px 13px;border-top:1px solid var(--rule);background:var(--bgs)}
+.legend span{display:flex;align-items:center;gap:5px;font-family:var(--sans);font-size:10.5px}
+.sw{width:10px;height:10px;border-radius:2px;flex:none}
+.anno{border-left:3px solid var(--open);background:#fdf4ef;padding:11px 13px;margin:15px 0;font-size:14.5px}
+.anno.none{border-left-color:var(--rule);background:var(--bgs);color:var(--soft)}
+.anno.u{border-left-color:var(--gray);background:var(--bgs)}
+.anno .t{font-family:var(--sans);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.anno .l{font-weight:650;margin:3px 0}.anno .d{color:var(--soft);font-size:13.5px}
+.anno .src{font-family:var(--sans);font-size:11px;color:var(--gray);margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule)}
+th{font-family:var(--sans);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--ao-gray);font-weight:600;border-bottom:1.5px solid var(--ao-gray)}
+td.n,th.n{text-align:right;font-family:var(--sans);font-variant-numeric:tabular-nums}
+.fn{display:flex;align-items:center;gap:7px}
+.bar{position:relative;background:var(--bgs);height:15px;border-radius:2px;overflow:hidden;min-width:54px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);opacity:.3}
+.bar b{position:relative;font-family:var(--sans);font-size:10px;font-weight:600;padding-left:4px;line-height:15px}
+.over i{background:var(--open);opacity:.32}.over b{color:var(--open)}
+tr.tot td{font-weight:650;border-top:1px solid var(--ink);border-bottom:2px solid var(--ink)}
+td.na{color:var(--gray);font-style:italic;font-size:12px;font-family:var(--sans)}
+h2{font-size:13px;margin:38px 0 4px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ao-gray)}
+h2.first{margin-top:0}
+h2::after{content:"";display:block;width:100%;height:2px;background:var(--orange);margin:7px 0 14px}
+.capgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.capcell{background:var(--bg);padding:9px 10px}
+.capcell .f{font-size:11.5px;display:flex;align-items:center;gap:6px;color:var(--soft)}
+.capcell .m{font-family:var(--sans);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
+.capcell .u{font-family:var(--sans);font-size:9.5px;color:var(--gray)}
+.capcell.tot{background:var(--bgs)}
+.cfhdr{padding:9px 11px 0;border-top:1px solid var(--rule);font-family:var(--sans);
+font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--gray)}
+.cfchips{display:flex;flex-wrap:wrap;gap:6px;padding:7px 11px 11px}
+.chip2{display:flex;align-items:center;gap:6px;font-family:var(--sans);font-size:10.5px;padding:4px 9px;
+border:1px solid var(--rule);border-radius:3px;cursor:pointer;user-select:none;background:var(--bg);transition:opacity .12s}
+.chip2 .d{width:16px;height:3px;border-radius:2px;flex:none}
+.chip2.off{opacity:.36;background:var(--bgs)}
+.chip2 .v{color:var(--gray);font-variant-numeric:tabular-nums}
+.warnbox{border-left:3px solid var(--warn);background:#fdf8ec;padding:11px 13px;font-size:13.5px;color:var(--soft);margin:14px 0}
+.note{font-size:12.5px;line-height:1.6;color:var(--gray);margin-top:10px}
+.note strong{color:var(--soft)}
+footer{margin-top:56px;padding-top:20px;border-top:2px solid var(--ao-gray);font-size:12.5px;color:var(--gray)}
+@media(max-width:620px){.wrap{padding:16px 13px 55px}h1{font-size:29px;max-width:100%}.mast{padding-top:20px;margin-bottom:22px}.logo{width:124px;margin-bottom:20px}.kicker::before,.kicker::after{width:14px;margin:0 7px}.logo{width:124px}h2{font-size:12px}.clock{font-size:23px}
+.reads{grid-template-columns:1fr 1fr}.hs{display:none}table{font-size:13px}th,td{padding:6px 5px}}
+</style></head><body><div class="wrap">
+<header class="mast">
+ <img class="logo" alt="Always On Energy Research" src="data:image/png;base64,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">
+ <p class="kicker">SPP West Monitor · Event analysis</p>
+ <h1>Near-Blackout in Southwest Power Pool West</h1>
+ <p class="dateline">Monday, July 20, 2026</p>
+</header>
+
+
+
+<div class="transport">
+ <div class="clockrow"><span class="clock" id="clock">00:00</span><span class="status s-n" id="st">Normal</span></div>
+ <div class="jumps" id="jumps"></div>
+</div>
+
+<div class="reads">
+ <div class="read"><div class="k">Generation</div><div class="v" id="rg">—</div><div class="s">MW</div></div>
+ <div class="read"><div class="k">Load</div><div class="v" id="rl">—</div><div class="s">MW</div></div>
+ <div class="read"><div class="k">Net imports</div><div class="v" id="ri">—</div><div class="s" id="ris">MW</div></div>
+ <div class="read"><div class="k">Coal available</div><div class="v" id="rc">—</div><div class="s">MW capacity</div></div>
+</div>
+
+<h2 class="first">Generation by Fuel Type — July 20, 2026, 5-Minute Intervals</h2>
+<div class="chartbox">
+ <svg id="chart" viewBox="0 0 720 278" preserveAspectRatio="none"></svg>
+ <div class="tip" id="gentip"></div>
+ <div class="legend" id="legend"></div>
+</div>
+
+<p class="note">
+Southwest Power Pool West balancing authority area (SWPW). Measured five-minute generation and one-minute tie flows, read against SPP's published summer installed capacity. The shaded band is the balance between generation and load, so the stack always closes on the
+load line. The dotted line inside it is SPP's <em>measured</em> net actual interchange. The two
+differ by roughly 65 MW on average — transmission losses, metering, and the fact that SPP's
+published Load series derives from short-term load forecast data rather than metered load.
+<strong>Load was served continuously on July 20; no controlled interruptions were directed at any point.</strong>
+</p>
+<div class="anno none" id="anno"><div class="d">No alert active.</div></div>
+
+<h2>Capacity Factor by Resource — July 20, 2026, 5-Minute Intervals</h2>
+<p class="note" style="margin:0 0 12px">
+Output as a percentage of SPP-published summer nameplate, 5-minute resolution.
+</p>
+<div class="chartbox">
+ <svg id="cfchart" viewBox="0 0 720 300" preserveAspectRatio="none"></svg>
+ <div class="tip" id="cftip"></div>
+ <div class="cfhdr" id="cfhdr"></div>
+ <div class="cfchips" id="cfchips"></div>
+</div>
+<p class="note">
+Coal is not clamped at 100%. Available coal capacity exceeded SPP's published planning nameplate
+for part of the day, which is a real signal in this footprint rather than an error.</p>
+
+<h2>Generation by fuel and installed capacity</h2>
+<table><thead><tr>
+ <th>Fuel</th>
+ <th class="n">MW now</th>
+ <th class="n">Capacity factor</th>
+ <th class="n">Installed nameplate</th>
+ <th class="n hs">% of total SPPW nameplate</th>
+</tr></thead><tbody id="fuels"></tbody></table>
+<p class="note">
+Installed nameplate: SPP West BAA Planning Reserve Margin Recommendation (RTOE LOLE Report),
+Table 2, p. 3 — December 2025, rev r1, summer values. Total 8,437 MW generating, excluding
+225 MW firm import transactions and demand response. Nuclear: none in footprint.
+Other: not published by SPP. Hydro is SPP-adjusted for historical performance and removal of
+capacity serving external obligations, not a sum of dam nameplates.</p>
+
+<h2>Where the imports came from</h2>
+<table><thead><tr><th>Neighbouring BA</th><th class="n">MW now</th><th class="n hs">Share of imports</th></tr></thead><tbody id="nbr"></tbody></table>
+<p class="note">Measured net actual interchange by tie,
+1-minute SPP data sampled to the 5-minute grid. Negative values are exports out of SPP West.
+The SPP East DC tie row is the residual between total NAI and the listed WECC neighbours
+(mean 163 MW across the day, consistent with the 383 MW of DC tie connectivity in SPP's PRM report).
+For scale: SPP's PRM credits 225 MW firm plus 430 MW non-firm summer import assistance.</p>
+
+<h2>Coal: self-scheduled vs market</h2>
+<table><thead><tr><th>Category</th><th class="n">Generating</th><th class="n">Available capacity</th><th class="n hs">Utilization</th></tr></thead><tbody id="coal"></tbody></table>
+<p class="note">Self-scheduled capacity held at
+1,223 MW for all 24 hours. Every megawatt of coal capacity lost that day came out of the
+market-committed fleet: 875 MW down to 300 MW.</p>
+
+<div class="warnbox"><strong>Data quality band, 18:55–19:20 CDT.</strong> Coal, wind and solar
+all drop simultaneously while hydro and gas stay perfectly flat and load doesn't move.
+Implied imports reach 2,175 MW, above the 1,200 MW aggregate external constraint SPP modeled.
+Probably a telemetry gap rather than a physical event. Shaded on the chart, not annotated as an event.</div>
+
+<footer><p style="font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:10px;color:var(--ao-gray);margin-bottom:9px">Always On Energy Research</p>
+<p>Generation and load: SPP SWPW generation mix, 5-minute. Available capacity: SPP hourly
+generation capacity by fuel type, SWPW rows. Installed capacity: SPP RTOE PRM Recommendation,
+December 2025. EEA3: SPP OpsLog ticket 5511829, 17:09 CDT, "until further notice".
+DOE Emergency Order 202-26-36.</p></footer>
+</div>
+<script>
+const D={"fuels":["Coal","Natural Gas","Hydro","Wind","Solar","Oil","Other"],"series":{"Coal":[1340,1338,1330,1351,1331,1330,1332,1303,1298,1274,1265,1239,1231,1215,1204,1198,1200,1194,1179,1171,1164,1157,1149,1178,1205,1192,1183,1170,1148,1128,1113,1102,1090,1090,1081,1084,1083,1081,1081,1079,1079,1077,1076,1074,1073,1068,1066,1056,1048,1041,1033,1023,1013,1003,999,994,993,991,989,982,975,974,982,974,980,985,977,977,957,961,950,967,987,982,997,1020,1036,1060,1089,1111,1127,1141,1147,1156,1148,1155,1164,1161,1161,1159,1158,1159,1160,1157,1162,1161,1164,1147,1138,1129,1120,1109,1099,1089,1071,1057,1046,1044,1052,1061,1069,1066,1064,1067,1067,1060,1042,1039,1036,1051,1066,1069,1071,1074,1077,1079,1080,1082,1089,1106,1120,1126,1148,1172,1164,1182,1201,1226,1257,1266,1270,1290,1297,1294,1296,1302,1311,1303,1331,1342,1342,1378,1394,1404,1404,1405,1414,1415,1424,1411,1425,1448,1458,1478,1490,1493,1508,1531,1515,1511,1489,1484,1495,1516,1548,1574,1582,1588,1606,1626,1635,1634,1606,1611,1632,1653,1656,1657,1675,1646,1619,1587,1409,1400,1384,1389,1398,1418,1392,1388,1372,1388,1365,1407,1451,1423,1405,1384,1489,1472,1463,1419,1398,1401,1408,1377,1345,1311,1302,1270,1243,1227,1215,1226,1243,1241,1224,1076,757,772,756,758,763,1084,1083,1078,1094,1129,1151,1172,1181,1210,1257,1285,1305,1315,1328,1341,1351,1361,1383,1395,1409,1419,1412,1404,1389,1387,1385,1385,1385,1384,1381,1338,1304,1276,1309,1331,1293,1295,1311,1310,1304,1307,1291,1280,1238,1220,1195,1192,1178,1174,1161,1162,1159,1168,1134,1162],"Natural Gas":[668,677,668,644,637,600,577,576,576,577,577,571,577,577,577,569,577,577,577,577,577,577,570,577,578,568,548,535,538,546,541,531,531,531,531,536,533,531,531,531,531,531,530,531,531,531,531,530,531,531,531,531,531,530,531,531,531,531,531,531,530,530,530,530,552,545,545,545,593,628,644,653,653,664,666,669,665,678,685,685,685,677,665,665,660,665,665,665,665,665,663,659,665,657,665,665,655,648,629,629,631,635,648,664,654,635,626,626,626,626,639,639,639,639,664,698,769,820,803,822,802,790,781,790,796,798,817,830,830,830,830,829,836,842,828,827,845,851,855,847,846,843,843,844,826,829,832,833,839,837,838,838,838,838,838,837,826,831,839,839,839,842,838,839,840,839,843,839,830,838,829,838,839,850,858,851,869,885,873,877,858,895,931,942,960,955,962,952,963,983,1026,1015,1122,1044,1041,1000,1056,1080,1100,1117,1134,1128,1116,1126,1185,1188,1188,1189,1188,1187,1188,1103,1056,1059,1050,947,928,915,930,915,917,915,915,915,915,916,916,915,916,915,917,917,917,923,918,918,946,1024,1010,1008,1000,1074,1060,1080,1056,1039,1028,1027,1018,1012,959,1013,1030,992,963,966,966,967,967,969,967,1106,1106,1078,1092,1095,980,989,980,985,980,990,980,990,978,988,1004,1005,1002,1006,991,1000,991,1003,992,988,974,1007],"Hydro":[785,760,746,727,722,724,721,721,721,725,721,723,697,679,657,638,636,631,632,630,627,630,631,634,636,639,640,645,642,639,639,643,639,639,639,643,645,651,648,647,648,648,646,647,650,649,647,647,650,651,652,652,650,652,652,654,652,652,650,651,647,650,649,647,636,636,640,638,639,609,608,608,610,610,612,610,616,614,615,615,618,618,615,616,637,651,667,683,686,685,685,685,685,686,686,685,691,702,711,719,723,722,720,704,704,704,707,715,715,715,713,710,710,708,709,709,709,709,709,708,711,712,712,719,718,720,720,723,724,721,721,723,719,715,707,700,698,699,692,699,697,695,691,695,696,692,696,691,686,685,687,689,691,694,696,695,694,703,708,711,706,706,705,708,705,705,702,702,753,759,770,769,775,769,769,770,772,769,771,772,774,773,782,786,785,785,788,784,785,786,777,777,784,790,840,864,865,866,865,866,866,872,866,871,943,975,1017,1045,1055,1056,1057,1056,1053,1053,1057,1051,1065,1084,1094,1102,1104,1106,1112,1111,1111,1110,1112,1112,1111,1114,1112,1110,1114,1108,1111,1114,1114,1112,1113,1115,1111,1108,1109,1110,1110,1118,1114,1112,1116,1116,1119,1119,1118,1118,1122,1119,1120,1114,1113,1114,1113,1109,1109,1103,1087,1046,1026,1001,995,991,988,989,987,989,993,991,919,863,842,826,823,824,824,822,823,820,823,823],"Wind":[679,676,683,684,691,693,692,692,690,691,690,686,684,692,696,697,701,703,704,706,703,699,695,690,687,689,689,692,702,708,718,722,723,722,722,716,717,715,716,712,717,720,720,719,717,721,719,669,618,643,677,685,686,690,677,657,650,645,649,645,638,624,612,608,529,560,574,556,563,582,546,576,534,519,526,506,488,468,437,417,399,403,424,418,409,386,369,358,356,354,358,360,359,356,353,352,348,334,318,307,294,289,271,259,247,231,203,177,152,125,111,106,99,97,100,98,91,89,86,79,71,68,68,64,64,59,50,41,41,35,31,30,29,24,24,19,16,18,18,20,20,23,29,26,29,26,25,29,23,23,25,28,30,31,34,30,30,26,25,30,34,31,35,32,38,45,46,43,43,44,46,51,55,53,49,47,47,55,57,62,69,60,59,62,70,72,77,80,79,69,80,63,74,70,60,61,62,77,83,76,80,79,89,87,87,89,86,83,88,95,91,92,93,87,87,102,38,105,78,89,120,120,125,126,134,134,146,1,0,1,1,1,3,20,77,141,235,267,273,286,297,302,295,305,298,293,286,290,295,310,333,381,436,467,480,484,492,482,482,475,471,477,483,464,383,480,511,512,551,595,612,599,605,601,596,600,604,609,612,601,593,567,548,548,567,565,579,622],"Solar":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,5,8,17,28,48,68,90,120,152,175,206,261,311,354,379,401,427,463,500,534,564,629,659,685,709,737,807,861,876,887,895,878,838,877,882,920,909,932,938,943,945,948,950,953,954,957,959,961,955,964,966,966,968,967,967,968,967,967,967,969,967,967,965,966,968,965,969,967,964,955,955,961,962,962,980,981,984,985,987,983,986,985,986,983,983,985,984,979,976,963,959,969,950,956,968,971,955,938,933,905,902,894,917,895,893,882,858,792,738,715,682,633,583,580,575,581,570,565,570,593,600,570,578,551,604,644,726,703,679,661,567,357,373,391,445,422,532,647,624,551,526,480,186,127,76,54,58,60,76,102,160,234,248,212,196,229,194,147,116,115,115,114,105,91,73,53,38,21,13,7,3,2,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"Oil":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,49,48,48,48,48,48,50,50,50,28,26,44,20,50,50,50,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20],"Other":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"load":[3822,3802,3781,3759,3741,3720,3697,3675,3657,3644,3632,3610,3593,3568,3547,3533,3514,3499,3479,3455,3436,3419,3408,3395,3387,3371,3362,3353,3344,3330,3316,3312,3299,3283,3272,3260,3254,3238,3225,3216,3207,3198,3187,3176,3170,3159,3149,3145,3143,3139,3126,3121,3117,3105,3102,3092,3089,3088,3087,3090,3130,3134,3127,3109,3108,3109,3103,3081,3070,3075,3085,3090,3218,3232,3235,3239,3252,3249,3249,3250,3252,3250,3250,3252,3269,3289,3306,3321,3331,3341,3349,3360,3373,3390,3401,3412,3427,3445,3461,3476,3497,3512,3537,3556,3571,3592,3590,3612,3505,3519,3541,3571,3583,3598,3608,3623,3641,3661,3684,3700,3714,3739,3760,3781,3802,3814,3832,3863,3882,3900,3923,3940,3952,3973,3987,3996,4026,4044,4053,4086,4109,4129,4140,4160,4184,4196,4230,4248,4258,4288,4304,4316,4329,4354,4376,4389,4399,4419,4433,4465,4478,4489,4503,4510,4530,4547,4555,4571,4560,4563,4583,4626,4653,4660,4681,4687,4702,4724,4727,4734,4743,4764,4784,4797,4814,4820,4834,4843,4861,4857,4863,4884,4888,4888,4915,4939,4951,4964,4973,4988,4991,4991,4989,4996,5009,4990,4997,5013,5019,5018,5017,5030,5044,5035,5044,5061,5053,5054,5029,5027,5040,5046,5029,5017,5020,5032,5028,5068,5070,5053,5033,5045,5042,5017,5010,4973,4959,4941,4923,4915,4913,4900,4890,4877,4869,4867,4845,4834,4800,4787,4768,4743,4697,4685,4670,4656,4650,4641,4634,4625,4607,4600,4580,4570,4589,4586,4562,4541,4529,4508,4494,4479,4444,4418,4397,4371,4342,4313,4285,4258,4224,4205,4184,4150,4119,4082,4058,4016],"gen":[3472,3452,3426,3406,3381,3347,3321,3293,3285,3266,3253,3218,3189,3163,3134,3102,3114,3104,3091,3083,3071,3063,3045,3079,3106,3088,3060,3042,3031,3021,3012,2998,2984,2981,2973,2979,2978,2978,2976,2969,2975,2975,2972,2970,2971,2969,2962,2903,2847,2865,2892,2891,2879,2876,2858,2836,2826,2818,2819,2808,2789,2778,2772,2759,2698,2726,2737,2715,2752,2780,2748,2804,2785,2775,2801,2805,2804,2820,2826,2829,2829,2839,2851,2855,2856,2862,2873,2884,2897,2910,2931,2954,2988,3008,3042,3069,3118,3141,3150,3163,3170,3182,3201,3215,3209,3191,3211,3222,3230,3236,3269,3328,3372,3387,3427,3459,3489,3495,3511,3542,3570,3547,3564,3584,3598,3601,3614,3626,3636,3645,3660,3666,3692,3708,3687,3694,3727,3761,3790,3799,3800,3819,3828,3826,3815,3816,3830,3820,3844,3856,3857,3903,3920,3930,3926,3922,3924,3937,3957,3971,3984,4011,4021,4045,4054,4068,4084,4101,4125,4135,4120,4126,4143,4164,4187,4201,4239,4246,4264,4304,4306,4316,4316,4335,4352,4367,4376,4390,4397,4377,4384,4300,4181,4041,4039,4045,4063,4072,4067,4070,4081,4087,4050,4111,4287,4301,4311,4299,4420,4464,4494,4423,4330,4306,4290,4071,3759,3814,3822,3846,3831,3927,4041,4028,3980,3954,3904,3317,2938,2906,2866,2870,2884,3238,3318,3438,3648,3806,3787,3803,3845,3915,3889,3915,3905,3900,3890,3895,3891,3892,3866,3966,4033,4028,4003,3995,3990,3970,3968,3964,3957,4098,4099,4005,3886,3917,3846,3853,3837,3885,3911,3908,3896,3906,3877,3879,3785,3717,3671,3644,3606,3584,3545,3555,3561,3560,3530,3634],"coalM":[308,308,310,308,304,296,295,290,300,296,297,293,293,294,292,295,304,290,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,293,300,300,300,290,285,293,300,300,285,285,285,285,285,289,291,286,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,285,293,304,294,285,295,303,293,305,319,330,323,346,365,362,385,403,407,404,398,408,407,409,392,404,417,425,440,447,445,458,479,466,463,444,439,451,461,474,496,518,536,555,576,587,586,558,565,588,610,607,607,627,593,569,538,339,342,325,333,337,344,319,311,298,310,295,309,316,267,246,224,267,250,251,260,267,266,270,263,259,252,244,237,231,235,232,225,231,233,233,157,200,215,199,200,206,200,198,193,198,203,200,199,198,197,217,225,232,235,237,244,252,259,267,274,282,285,277,270,262,263,264,271,279,285,285,276,263,255,262,270,256,263,271,278,284,285,285,285,270,263,250,249,243,251,246,247,245,252,235,242],"coalS":[1032,1030,1021,1043,1027,1034,1037,1014,998,978,968,946,938,921,912,903,896,904,894,886,879,872,864,893,920,907,898,885,863,843,828,817,805,805,796,799,798,796,796,794,794,792,791,789,788,783,781,771,763,756,748,738,728,718,714,709,708,706,704,697,690,689,697,689,688,685,677,677,666,676,657,667,687,697,712,735,751,775,800,820,841,856,862,871,863,870,879,876,876,874,873,874,875,872,877,876,879,862,853,844,835,824,814,804,786,772,761,759,767,776,784,781,779,782,782,775,757,754,751,766,781,784,786,789,792,794,795,797,804,821,835,841,863,887,879,897,916,934,954,972,985,995,995,1001,991,983,981,980,985,977,980,994,991,997,1001,1007,1006,1009,1015,1019,1020,1031,1034,1038,1043,1047,1051,1052,1049,1048,1046,1045,1044,1055,1075,1078,1064,1052,1052,1050,1048,1048,1048,1045,1045,1044,1048,1050,1048,1054,1050,1049,1071,1058,1058,1056,1061,1074,1073,1076,1074,1078,1070,1098,1135,1156,1160,1160,1222,1222,1212,1159,1131,1135,1138,1114,1086,1060,1058,1033,1011,992,983,1001,1012,1008,991,919,557,557,557,557,557,884,885,885,896,926,952,973,983,1013,1039,1060,1072,1080,1091,1097,1099,1102,1116,1121,1127,1134,1135,1134,1127,1124,1121,1114,1106,1099,1096,1062,1041,1021,1047,1062,1037,1032,1040,1032,1021,1022,1006,995,968,957,945,943,935,923,916,915,915,916,900,920],"capHours":[{"hourIdx":0,"coalM":875,"coalS":1223,"coal":2098,"total":5327},{"hourIdx":1,"coalM":875,"coalS":1223,"coal":2098,"total":5158},{"hourIdx":2,"coalM":875,"coalS":1223,"coal":2098,"total":5142},{"hourIdx":3,"coalM":875,"coalS":1223,"coal":2098,"total":5159},{"hourIdx":4,"coalM":875,"coalS":1223,"coal":2098,"total":5162},{"hourIdx":5,"coalM":875,"coalS":1223,"coal":2098,"total":5166},{"hourIdx":6,"coalM":875,"coalS":1223,"coal":2098,"total":5240},{"hourIdx":7,"coalM":748,"coalS":1223,"coal":1971,"total":5466},{"hourIdx":8,"coalM":748,"coalS":1223,"coal":1971,"total":5559},{"hourIdx":9,"coalM":748,"coalS":1223,"coal":1971,"total":5660},{"hourIdx":10,"coalM":748,"coalS":1223,"coal":1971,"total":5740},{"hourIdx":11,"coalM":748,"coalS":1223,"coal":1971,"total":5724},{"hourIdx":12,"coalM":801,"coalS":1223,"coal":2024,"total":5809},{"hourIdx":13,"coalM":875,"coalS":1223,"coal":2098,"total":5927},{"hourIdx":14,"coalM":875,"coalS":1223,"coal":2098,"total":5952},{"hourIdx":15,"coalM":875,"coalS":1223,"coal":2098,"total":6144},{"hourIdx":16,"coalM":394,"coalS":1223,"coal":1617,"total":5805},{"hourIdx":17,"coalM":340,"coalS":1223,"coal":1563,"total":5933},{"hourIdx":18,"coalM":386,"coalS":1223,"coal":1609,"total":6055},{"hourIdx":19,"coalM":300,"coalS":1223,"coal":1523,"total":5943},{"hourIdx":20,"coalM":300,"coalS":1223,"coal":1523,"total":5923},{"hourIdx":21,"coalM":300,"coalS":1223,"coal":1523,"total":5838},{"hourIdx":22,"coalM":300,"coalS":1223,"coal":1523,"total":5609},{"hourIdx":23,"coalM":300,"coalS":1223,"coal":1523,"total":5443}],"imp":[375,398,415,388,389,388,382,372,378,375,378,409,427,446,426,434,441,437,418,417,415,398,384,376,336,306,291,307,328,353,333,355,355,355,339,338,311,302,283,274,283,285,283,272,258,247,263,243,333,373,358,317,301,300,311,307,314,302,317,338,386,417,399,379,398,450,423,345,329,351,351,429,425,413,398,384,405,431,431,431,431,431,417,404,419,421,410,412,417,399,382,371,374,369,335,293,264,265,286,289,298,314,301,282,285,305,299,290,294,209,242,255,270,225,171,154,137,165,215,237,159,150,184,225,218,213,243,263,274,277,247,260,304,338,351,350,342,328,289,294,318,366,346,356,377,391,377,421,432,445,445,455,450,446,448,424,445,468,440,494,499,500,485,482,467,498,471,468,476,451,465,527,519,495,460,445,458,468,456,455,420,402,464,479,481,404,424,414,488,464,498,629,701,577,615,642,667,608,641,620,665,660,674,614,750,528,507,610,614,533,437,467,579,568,530,608,955,1242,1126,1049,1050,1115,1034,904,865,913,931,1152,1633,1761,1784,1791,1795,1743,1594,1472,1396,1128,942,958,979,954,867,899,876,850,901,858,855,859,808,783,666,647,617,638,663,648,672,676,647,620,525,611,768,915,785,684,737,811,751,670,625,595,594,574,654,592,643,675,660,649,667,661,634,599,564,499],"impSched":[352,373,373,374,373,374,373,373,374,374,374,374,385,403,406,418,416,390,386,386,382,379,366,366,299,257,281,305,310,310,310,311,310,310,310,311,297,285,272,270,264,243,234,232,225,213,207,208,265,318,295,271,266,266,266,266,275,277,281,281,298,328,328,373,397,393,349,342,362,372,416,413,404,398,422,433,433,434,434,434,434,434,433,433,439,445,446,446,446,445,445,441,425,405,382,358,341,328,324,324,324,324,325,325,324,308,290,271,285,289,298,305,283,250,257,227,216,211,216,211,185,198,244,241,243,251,274,274,275,275,274,274,303,361,361,376,385,357,323,326,350,361,361,365,374,405,429,449,470,474,475,474,454,449,454,476,492,509,509,509,509,509,509,508,508,509,508,509,501,496,496,495,496,496,495,496,496,495,496,496,473,448,442,447,447,447,447,448,448,448,447,448,529,610,609,610,609,610,610,609,610,609,625,624,584,545,544,746,759,761,660,565,562,589,613,634,923,1191,1145,1133,1140,1138,1015,913,935,962,978,970,1592,2223,2200,2176,1720,1680,1557,1475,1475,1255,1043,1083,1041,845,792,822,844,843,843,843,843,843,844,843,732,621,621,621,621,620,620,620,620,621,602,578,658,734,704,711,755,753,689,607,602,578,562,542,537,569,615,629,644,636,641,636,612,588,568,538],"nbr":{"APS":[51,74,73,61,47,30,33,29,20,24,33,46,54,58,32,30,33,25,21,6,7,3,-1,4,20,19,28,22,22,26,24,36,47,48,53,58,54,48,50,49,53,61,62,57,59,59,60,55,60,66,67,73,70,69,72,72,81,85,94,95,108,116,102,96,86,115,115,105,93,99,103,131,138,142,148,142,148,151,151,151,151,151,128,137,144,137,139,145,144,128,120,116,105,111,101,113,117,88,71,61,48,25,8,-10,-2,-11,-30,-52,-39,-2,-1,16,8,15,-2,2,-4,-12,3,-5,-28,-14,-11,11,10,12,17,18,28,40,35,27,30,20,35,41,38,31,29,34,43,35,34,56,75,63,51,52,47,53,56,62,77,59,51,76,68,64,55,49,44,51,58,74,75,78,85,77,89,89,95,102,120,109,112,140,116,105,91,95,93,78,89,110,120,104,120,114,124,131,123,153,130,102,96,71,84,106,97,108,108,72,90,106,116,92,65,54,35,22,-7,8,75,75,58,49,77,88,61,39,73,41,48,49,57,98,108,124,185,186,186,150,149,149,126,112,125,93,71,64,45,24,-6,9,23,35,51,33,29,41,23,15,-13,-35,-20,-22,-16,-14,-13,-13,-8,-18,-41,-48,-33,-12,-19,-46,-42,-31,-44,-57,-77,-94,-85,-94,-67,-82,-82,-46,-42,-38,-32,-34,-41,-47,-45,-63],"BHBA":[-28,-40,-54,-64,-63,-62,-50,-41,-45,-41,-33,-35,-44,-50,-62,-59,-51,-55,-49,-65,-62,-70,-69,-72,-59,-48,-45,-54,-56,-50,-41,-55,-56,-56,-58,-47,-46,-53,-54,-55,-49,-47,-53,-59,-60,-61,-57,-56,-30,-14,-22,-26,-29,-24,-22,-17,-14,-16,2,-3,2,-5,-19,-29,-37,-6,-13,-35,-44,-43,-38,-21,-19,-3,0,-19,-15,-18,-18,-18,-18,-18,-43,-30,-29,-23,-12,-13,-1,-2,3,15,1,14,20,34,27,-5,0,-2,-11,-11,-8,-13,-11,0,12,-6,-17,-12,-15,-12,-26,-16,-32,-20,-23,-33,-11,-22,-41,-41,-44,-35,-43,-39,-27,-26,-27,-34,-52,-68,-73,-83,-94,-98,-104,-100,-103,-100,-93,-98,-93,-87,-66,-65,-64,-69,-68,-70,-63,-69,-47,-56,-64,-55,-43,-28,-23,10,14,23,13,-4,-22,-27,-32,-27,9,-10,-8,-2,15,36,0,5,4,8,17,18,1,1,12,9,18,5,-7,4,21,19,22,43,61,51,54,36,41,22,44,42,57,55,63,60,69,67,52,54,48,61,18,37,60,80,39,47,98,122,150,153,88,134,107,99,88,98,85,98,153,142,150,163,175,176,167,154,149,127,114,102,103,93,73,84,85,80,80,83,84,101,117,134,123,124,135,152,160,183,190,208,192,195,172,161,178,202,192,161,139,139,131,129,140,111,134,122,134,118,117,114,103,111,139,149,142,150,158,146],"NWMT":[39,28,27,20,19,20,28,26,30,32,45,48,57,73,68,55,56,76,77,78,83,93,101,99,100,80,56,35,30,28,28,33,37,34,31,27,22,15,20,24,26,40,44,39,42,49,54,50,51,47,46,52,49,46,45,48,47,46,43,40,59,66,55,33,9,18,38,39,31,25,5,15,-2,-4,-2,-1,-3,-3,-3,-3,-3,-3,-13,-5,-11,-3,-3,5,5,5,2,8,6,13,13,21,22,22,21,19,25,26,21,16,20,41,55,66,76,67,57,43,38,55,46,58,67,61,64,66,66,49,25,25,22,15,-2,-10,-9,-7,-7,-13,-17,-41,-48,-51,-49,-52,-40,-35,-52,-65,-65,-57,-51,-49,-57,-56,-68,-63,-67,-62,-55,-58,-60,-50,-30,-31,-23,-6,5,7,-7,-16,-14,-14,-12,-7,-6,-11,-5,-8,-2,6,-3,5,-2,-3,1,5,0,-1,-6,0,7,4,8,4,10,22,21,38,41,32,48,57,53,58,57,63,66,64,59,55,59,47,37,40,38,34,24,29,37,10,-13,-22,-2,15,15,9,-6,2,5,-24,-46,-41,-37,-19,15,24,28,46,76,100,107,98,104,68,40,9,-6,-19,-46,-64,-73,-72,-69,-61,-61,-61,-70,-78,-75,-75,-85,-92,-91,-85,-74,-76,-70,-63,-86,-79,-49,-31,-17,-34,-53,-43,-51,-54,-48,-31,-11,12,19,-12,-40,-48,-62,-74,-75,-51,-36,-22,0,14],"PACE":[-190,-177,-181,-204,-187,-195,-173,-151,-145,-125,-97,-139,-163,-199,-241,-229,-186,-152,-163,-212,-229,-245,-227,-262,-200,-140,-143,-174,-173,-155,-128,-148,-141,-119,-134,-114,-137,-180,-199,-187,-155,-131,-137,-150,-159,-159,-139,-153,-76,3,-9,-16,-7,1,17,40,77,74,103,82,125,71,14,-27,-76,54,48,-25,-66,-50,-35,41,53,69,78,-2,-2,-9,-9,-9,-9,-9,-137,-102,-42,-21,5,17,20,-8,-17,7,7,24,28,57,69,-8,-11,9,22,19,5,-4,102,144,131,121,116,90,82,133,86,119,32,27,13,-18,61,97,0,-53,-63,-11,-15,-32,5,13,-5,-41,-63,-72,-52,-13,-39,-26,-52,-83,-90,-71,-67,-68,-107,-102,-70,-44,-44,-29,-29,-70,-87,-114,-84,-90,-122,-120,-200,-171,-139,-129,-133,-160,-186,-207,-214,-181,-205,-183,-169,-218,-178,-236,-182,-192,-167,-154,-131,-111,-83,-98,-112,-156,-166,-164,-167,-147,-125,-172,-155,-229,-241,-125,-108,-133,-152,-150,-125,-211,-239,-222,-202,-122,-112,-122,-42,-182,-183,-196,-248,-230,-276,-211,-90,-40,-131,-141,-5,234,172,167,236,325,197,136,134,166,200,228,510,583,672,718,751,711,722,680,677,555,484,492,435,343,274,278,216,189,180,140,74,64,37,51,-109,-151,-116,-20,45,15,35,41,38,26,-17,43,106,201,226,126,178,193,199,181,193,105,173,135,207,94,97,81,47,71,109,118,162,142,98,22],"PNM":[343,311,299,288,266,244,248,257,239,232,244,278,274,269,224,199,190,181,181,163,164,164,169,176,117,78,63,45,46,55,44,49,52,39,29,38,30,42,37,23,18,26,23,16,17,19,19,13,9,8,27,24,14,4,-6,-20,-15,-6,3,1,9,23,14,8,-11,20,17,5,-8,-1,3,21,61,102,115,107,121,127,127,127,127,127,81,84,38,20,23,32,22,30,37,38,50,81,92,131,123,126,149,176,216,225,241,224,251,254,298,328,319,206,227,246,239,256,248,268,256,258,294,305,329,326,334,358,356,353,360,397,405,409,399,407,424,409,406,367,373,410,413,398,385,426,429,409,382,336,368,379,407,405,425,403,375,383,393,347,389,380,361,354,370,365,373,403,453,484,458,464,429,461,474,504,507,481,476,389,426,450,423,438,459,456,490,488,516,494,517,526,518,546,567,555,600,661,699,763,807,807,839,761,769,736,711,669,741,759,766,805,803,828,796,804,836,759,798,844,920,932,885,838,828,818,827,808,794,745,740,806,872,851,845,836,827,817,743,683,666,569,555,539,620,659,689,684,705,725,735,696,716,714,685,697,667,626,653,629,593,590,572,582,584,566,539,541,583,608,614,594,606,634,626,616,576,562,586,588,573,561,565,617,616,583,552,547,529,509,476,471],"PSCO":[64,82,135,180,221,282,227,186,223,202,132,125,159,203,320,340,311,310,304,410,413,422,394,411,348,300,294,377,397,385,350,373,346,343,350,301,314,344,348,349,326,289,303,328,321,315,307,318,331,308,311,288,289,296,300,285,232,205,142,191,155,198,288,309,422,238,251,292,343,331,277,195,113,-5,-80,-1,-10,14,14,14,14,14,241,172,189,205,165,133,135,159,152,113,152,87,75,-50,-67,81,111,87,68,113,123,170,33,26,9,32,17,30,41,-42,74,-24,55,19,44,126,7,13,43,40,47,-12,-8,0,-36,-66,-67,-44,-13,32,46,86,115,136,142,141,131,114,119,138,149,122,90,135,93,98,61,90,70,119,87,126,163,109,130,137,110,121,103,109,117,93,43,8,31,3,-19,-16,-69,-18,-126,-126,-144,-121,-120,-134,-125,-146,-165,-113,-106,-136,-195,-215,-258,-230,-207,-216,-196,-246,-219,-334,-343,-343,-400,-404,-393,-359,-356,-355,-354,-361,-410,-493,-461,-394,-310,-420,-340,-414,-576,-552,-498,-472,-442,-383,-330,-290,-322,-367,-336,-376,-397,-426,-438,-395,-385,-250,-272,-290,-325,-331,-353,-314,-394,-374,-459,-416,-449,-438,-434,-444,-463,-496,-476,-416,-387,-418,-387,-435,-333,-233,-336,-381,-399,-415,-409,-439,-459,-436,-357,-285,-259,-254,-387,-298,-315,-314,-337,-343,-333,-204,-332,-297,-331,-248,-216,-287,-260,-243,-246,-263,-281,-272,-244,-191],"WALC":[-106,-89,-92,-101,-122,-139,-138,-140,-150,-157,-154,-120,-94,-74,-83,-83,-91,-101,-102,-111,-107,-110,-112,-108,-119,-138,-141,-145,-145,-143,-151,-141,-137,-141,-139,-134,-132,-120,-114,-121,-122,-117,-116,-112,-110,-109,-110,-113,-122,-131,-125,-118,-120,-126,-129,-134,-138,-132,-120,-117,-106,-87,-89,-91,-97,-87,-87,-85,-89,-87,-86,-74,-64,-60,-56,-49,-40,-38,-38,-38,-38,-38,-48,-58,-77,-100,-114,-114,-116,-120,-122,-129,-135,-128,-137,-132,-142,-155,-168,-172,-182,-194,-202,-214,-221,-236,-239,-243,-222,-205,-191,-181,-178,-177,-179,-173,-177,-175,-165,-174,-172,-163,-155,-159,-156,-154,-157,-146,-133,-129,-134,-135,-136,-152,-137,-145,-141,-127,-125,-123,-119,-115,-112,-100,-100,-124,-131,-136,-121,-107,-96,-92,-90,-100,-100,-92,-78,-91,-110,-110,-114,-103,-90,-69,-61,-58,-60,-65,-65,-52,-51,-23,-20,-26,-21,-25,-43,-56,-76,-65,-65,-69,-51,-36,-25,-48,-39,-39,-30,-16,-6,2,-11,-10,6,0,1,22,28,19,16,4,8,-1,10,29,25,40,41,30,14,7,30,5,19,25,54,26,11,-15,-4,8,29,31,33,44,29,72,88,64,37,53,51,55,40,25,34,14,11,2,19,43,46,59,77,83,94,78,95,112,98,94,99,86,81,66,65,69,65,68,65,45,29,16,24,32,38,36,33,44,40,29,11,8,7,4,14,18,14,42,41,31,26,25,13,15,17,25],"DCTIE":[202,207,207,208,207,208,207,207,208,207,207,207,183,166,169,181,179,153,149,149,145,142,129,129,129,154,178,202,207,207,207,208,207,207,207,208,207,207,194,192,186,165,156,153,147,135,129,129,110,86,63,39,34,34,34,34,43,45,49,48,34,34,34,79,103,99,55,48,68,78,122,120,145,172,196,207,207,208,208,208,208,208,207,207,207,207,207,208,208,207,207,203,187,167,144,120,116,116,112,112,112,112,113,113,112,88,63,44,45,35,44,50,29,-4,3,-27,-38,-43,-38,-43,-38,6,52,49,51,59,82,82,82,82,82,82,82,112,112,127,136,108,74,77,101,112,112,116,116,138,162,182,203,207,208,207,187,182,187,209,208,208,208,207,207,208,208,207,207,207,207,208,207,208,208,207,207,208,207,208,208,207,208,208,209,208,202,207,207,207,207,208,208,207,207,208,208,208,207,208,207,208,208,207,207,207,209,208,207,208,207,208,207,209,208,208,207,232,256,277,256,208,161,150,157,155,156,180,202,229,245,237,194,161,138,114,90,65,42,35,35,77,126,166,213,248,270,292,306,305,305,305,305,305,306,305,306,306,306,306,306,305,305,305,305,306,286,262,217,169,139,146,190,189,187,168,163,139,123,103,105,143,189,202,218,209,194,170,146,124,104,75]},"neighbours":["APS","BHBA","NWMT","PACE","PNM","PSCO","WALC","DCTIE"],"capSummerMW":{"Coal":2079,"Natural Gas":1851,"Hydro":1654,"Wind":1317,"Solar":1058,"Oil":97,"Other":null}};
+const COLOR={"Coal":"#4a3f39","Natural Gas":"#F47920","Hydro":"#185FA5","Wind":"#3fa5a0","Solar":"#f2c14e","Oil":"#8c5a3c","Other":"#888780"};
+const F=D.fuels, N=288;
+// Bottom-to-top stacking order. Baseload/dispatchable at the bottom so units
+// coming on and off line read as clean steps rather than being shifted around
+// by variable resources underneath them.
+const STACK=["Hydro","Natural Gas","Coal","Wind","Solar","Oil","Other"];
+// Implied net imports = load - generation. Stacked on top, so the full stack
+// height equals load exactly. DERIVED, not a measured tie flow - replace with
+// SPP historical tie flow data when available.
+// MEASURED net imports from SPP tie-flow data (import = -NAI). Solid fill,
+// unlike the earlier implied estimate which was hatched.
+// BAND: the gap between generation and load. By construction the stack closes
+// exactly on the load line, so the chart can never imply unserved load.
+const BAND=D.load.map((l,i)=>Math.max(0,l-D.gen[i]));
+// MEASURED net interchange, drawn as an overlay line inside the band. It does
+// not equal load-minus-generation: losses, metering, and the fact that SPP's
+// Load column derives from short-term load forecast data all contribute.
+const IMP=D.imp.map(v=>Math.max(0,v||0));
+const IMPS=D.impSched.map(v=>v===null?null:v);
+const NBL={APS:"Arizona Public Service",BHBA:"Black Hills",NWMT:"NorthWestern Montana",
+ PACE:"PacifiCorp East",PNM:"Public Service New Mexico",PSCO:"Public Service Colorado (Xcel)",
+ WALC:"WAPA Lower Colorado",DCTIE:"SPP East DC ties (residual)"};
+const ANNO=[
+ {m:660,l:"Conservative Operations Advisory",lvl:"adv",v:true,
+  d:"Effective 11:00 a.m. CT. Declared due to potential high peak loads, low output forecast from wind and other variable energy resources into peak hours, and possible increase in resource outages. Issued the previous evening, July 19 at 6:30 p.m.",
+  s:"SPP Current Grid Conditions notice, 2026-07-19 18:30 CT"},
+ {m:998,l:"EEA1 declared",lvl:"e1",v:true,
+  d:"Energy Emergency Alert Level 1, West BAA, until further notice. EEA1 means all available resources have been committed and SPP is at risk of not meeting required operating reserves.",
+  s:"SPP Current Grid Conditions notice, 2026-07-20 16:38 CT"},
+ {m:1027,l:"EEA3 declared - EEA2 skipped",lvl:"e3",v:true,
+  d:"Escalated from EEA1 to EEA3 in 29 minutes, bypassing EEA2 entirely. EEA3 means SPP is carrying reserves below the required minimum, has initiated assistance through its Reserve Sharing Group, and foresees or has implemented firm load interruption. No load shed was directed. SPP OpsLog records the alert effective 17:09; the public notice is timestamped 17:07.",
+  s:"SPP Current Grid Conditions 17:07 CT; SPP OpsLog ticket 5511829 (effective 17:09 CDT)"},
+ {m:1080,l:"De-escalated to EEA2",lvl:"e2",v:true,
+  d:"EEA2 is reached on the way down, not on the way up. EEA2 means SPP has committed all available generation, can maintain operating reserves, but has begun using demand-side management.",
+  s:"SPP Current Grid Conditions notice, 2026-07-20 18:00 CT"},
+ {m:1130,l:"De-escalated to EEA1",lvl:"e1",v:true,
+  d:"Conditions continuing to improve. No controlled service interruptions were directed at any point during the event.",
+  s:"SPP Current Grid Conditions notice, 2026-07-20 18:50 CT"},
+ {m:1307,l:"EEA1 ended",lvl:"adv",v:true,
+  d:"Due to improved system conditions SPP ended the EEA1 for the West BAA. The area remained under a Conservative Operations Advisory until 12:00 a.m. CT on July 22.",
+  s:"SPP Current Grid Conditions notice, 2026-07-20 21:47 CT"}];
+const LVLC={adv:"#b8860b",e1:"#d98324",e2:"#c0562a",e3:"#9e2b1e"};
+const W=720,H=278,PL=72,PR=10,PT=12,PB=26;
+const MAXY=Math.ceil(Math.max(...D.load,...D.gen)/500)*500;
+const X=i=>PL+(i/(N-1))*(W-PL-PR), Y=v=>PT+(1-v/MAXY)*(H-PT-PB);
+(function(){const p=[];
+ p.push(`<rect x="${X(227)}" y="${PT}" width="${X(232)-X(227)}" height="${H-PT-PB}" fill="#b8860b" opacity=".13"/>`);
+ for(let k=1;k<ANNO.length;k++){const a=ANNO[k],nx=ANNO[k+1]?ANNO[k+1].m:1440;
+  if(a.lvl==="adv")continue;
+  p.push(`<rect x="${X(a.m/5)}" y="${PT}" width="${X(nx/5)-X(a.m/5)}" height="${H-PT-PB}" fill="${LVLC[a.lvl]}" opacity=".14"/>`);}
+ 
+ const base=new Array(N).fill(0);
+ for(const f of STACK){let d=`M ${X(0)} ${Y(base[0])}`;
+  for(let i=0;i<N;i++){base[i]+=D.series[f][i];d+=` L ${X(i)} ${Y(base[i])}`;}
+  for(let i=N-1;i>=0;i--)d+=` L ${X(i)} ${Y(base[i]-D.series[f][i])}`;
+  p.push(`<path d="${d} Z" fill="${COLOR[f]}" opacity=".95"/>`);}
+ // imports band, drawn last so it sits on top of all generation
+ {let d=`M ${X(0)} ${Y(base[0])}`;
+  for(let i=0;i<N;i++)d+=` L ${X(i)} ${Y(base[i]+BAND[i])}`;
+  for(let i=N-1;i>=0;i--)d+=` L ${X(i)} ${Y(base[i])}`;
+  p.push(`<path d="${d} Z" fill="#7d97ae" opacity=".55"/>`);}
+ {let d=`M ${X(0)} ${Y(base[0]+IMP[0])}`;
+  for(let i=1;i<N;i++)d+=` L ${X(i)} ${Y(base[i]+IMP[i])}`;
+  p.push(`<path d="${d}" fill="none" stroke="#2f4a5e" stroke-width="1.4" stroke-dasharray="2 2" opacity=".85"/>`);}
+ let ld=`M ${X(0)} ${Y(D.load[0])}`;for(let i=1;i<N;i++)ld+=` L ${X(i)} ${Y(D.load[i])}`;
+ p.push(`<path d="${ld}" fill="none" stroke="#111" stroke-width="1.7" stroke-dasharray="4 3"/>`);
+ p.push(`<line x1="${PL}" y1="${PT}" x2="${PL}" y2="${H-PB}" stroke="#58595B" stroke-width="1"/>`);
+ for(let v=0;v<=MAXY;v+=1000){
+  p.push(`<line x1="${PL-4}" y1="${Y(v)}" x2="${PL}" y2="${Y(v)}" stroke="#58595B"/>`);
+  p.push(`<text x="${PL-8}" y="${Y(v)+3.4}" text-anchor="end" font-size="9.5" fill="#58595B">${v.toLocaleString('en-US')}</text>`);}
+ p.push(`<text class="axt" transform="translate(15,${(PT+H-PB)/2}) rotate(-90)" text-anchor="middle" font-size="9" fill="#58595B">MEGAWATTS</text>`);
+ for(const a of ANNO)p.push(`<line x1="${X(a.m/5)}" y1="${PT}" x2="${X(a.m/5)}" y2="${H-PB}" stroke="${LVLC[a.lvl]}" stroke-width="1"  opacity=".85"/>`);
+ for(let hr=0;hr<=24;hr+=2){
+  p.push(`<line x1="${X(hr*12)}" y1="${H-PB}" x2="${X(hr*12)}" y2="${H-PB+(hr%6===0?5:3)}" stroke="#888780"/>`);
+  if(hr%3===0&&hr!==12) p.push(`<text x="${X(hr*12)}" y="${H-4}" text-anchor="middle" font-size="9" fill="#58595B">${String(hr).padStart(2,'0')}</text>`);}
+ p.push(`<line x1="${PL}" y1="${H-PB}" x2="${W-PR}" y2="${H-PB}" stroke="#58595B" stroke-width="1"/>`);
+ p.push(`<text class="axt" x="${X(144)}" y="${H-4}" text-anchor="middle" font-size="9" fill="#58595B">HOUR, CDT</text>`);
+ p.push(`<line id="head" x1="0" y1="${PT-4}" x2="0" y2="${H-PB}" stroke="#111" stroke-width="2"/>`);
+ document.getElementById('chart').innerHTML=p.join('');
+ document.getElementById('legend').innerHTML=STACK.slice().reverse().map(f=>`<span><i class="sw" style="background:${COLOR[f]}"></i>${f}</span>`).join('')
+ +'<span><i class="sw" style="background:#7d97ae;opacity:.75"></i>Imports (balance of load)</span>'
+ +'<span><i class="sw" style="background:repeating-linear-gradient(90deg,#2f4a5e,#2f4a5e 2px,transparent 2px,transparent 4px)"></i>Net interchange (measured)</span>'
+ +'<span><i class="sw" style="background:repeating-linear-gradient(90deg,#111,#111 3px,transparent 3px,transparent 6px)"></i>Load</span>';})();
+
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+
+// ---- capacity factor chart ----------------------------------------------
+// Nameplate table rows, ordered by installed capacity descending.
+const NPROWS=["Coal","Natural Gas","Hydro","Wind","Solar","Storage","Oil","Other"];
+const TOTNP=8437;   // SPP summer generating nameplate, excl. imports and DR
+const CF_F=STACK.filter(f=>D.capSummerMW[f]);
+const CF={}; for(const f of CF_F) CF[f]=D.series[f].map(v=>v/D.capSummerMW[f]*100);
+const CFOFF={Oil:true,Other:true};   // spiky/tiny, hidden by default
+const CW=720,CH=300,CPL=72,CPR=10,CPT=12,CPB=26,CMAX=110;
+const CX=i=>CPL+(i/(N-1))*(CW-CPL-CPR), CY=v=>CPT+(1-v/CMAX)*(CH-CPT-CPB);
+
+function drawCF(){
+ const p=[];
+ for(let k=1;k<ANNO.length;k++){const a=ANNO[k],nx=ANNO[k+1]?ANNO[k+1].m:1440;
+  if(a.lvl==="adv")continue;
+  p.push('<rect x="'+CX(a.m/5)+'" y="'+CPT+'" width="'+(CX(nx/5)-CX(a.m/5))+'" height="'+(CH-CPT-CPB)+'" fill="'+LVLC[a.lvl]+'" opacity=".10"/>');}
+ for(let v=0;v<=100;v+=25){
+  p.push('<line x1="'+CPL+'" y1="'+CY(v)+'" x2="'+(CW-CPR)+'" y2="'+CY(v)+'" stroke="#e2e0dc" stroke-width="1"/>');
+  p.push('<text x="'+(CPL-6)+'" y="'+(CY(v)+3.5)+'" text-anchor="end" font-size="9" fill="#888780">'+v+'%</text>');}
+ p.push('<line x1="'+CPL+'" y1="'+CY(100)+'" x2="'+(CW-CPR)+'" y2="'+CY(100)+'" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>');
+ p.push('<text class="axt" transform="translate(13,'+((CPT+CH-CPB)/2)+') rotate(-90)" text-anchor="middle" font-size="9" fill="#58595B">CAPACITY FACTOR</text>');
+ p.push('<text x="'+(CW-CPR-4)+'" y="'+(CY(100)-5)+'" text-anchor="end" font-size="9" fill="#58595B">100% of installed nameplate</text>');
+ p.push('<text class="axt" x="'+CX(144)+'" y="'+(CH-6)+'" text-anchor="middle" font-size="9" fill="#58595B">HOUR, CDT</text>');
+ for(let hr=0;hr<=24;hr+=2) p.push('<line x1="'+CX(hr*12)+'" y1="'+(CH-CPB)+'" x2="'+CX(hr*12)+'" y2="'+(CH-CPB+(hr%6===0?5:3))+'" stroke="#888780"/>');
+ for(let hr=0;hr<=24;hr+=3){ if(hr===12)continue;
+  p.push('<text x="'+CX(hr*12)+'" y="'+(CH-6)+'" text-anchor="middle" font-size="9" fill="#888780">'+String(hr).padStart(2,'0')+'</text>');}
+ for(const f of CF_F){
+  if(CFOFF[f])continue;
+  let d='M '+CX(0)+' '+CY(CF[f][0]);
+  for(let i=1;i<N;i++) d+=' L '+CX(i)+' '+CY(CF[f][i]);
+  p.push('<path d="'+d+'" fill="none" stroke="'+COLOR[f]+'" stroke-width="1.9" stroke-linejoin="round"/>');}
+ p.push('<line id="cfhead" x1="0" y1="'+CPT+'" x2="0" y2="'+(CH-CPB)+'" stroke="#111" stroke-width="1.6"/>');
+ document.getElementById('cfchart').innerHTML=p.join('');
+}
+function drawChips(i){
+ const mins=i*5, hh=String(Math.floor(mins/60)).padStart(2,'0'), mm=String(mins%60).padStart(2,'0');
+ const on=CF_F.filter(f=>!CFOFF[f]).length;
+ document.getElementById('cfhdr').textContent=
+  'Capacity factor at '+hh+':'+mm+' CDT — click a resource to show or hide its line ('
+  +on+' of '+CF_F.length+' shown)';
+ document.getElementById('cfchips').innerHTML=CF_F.map(f=>
+  '<span class="chip2'+(CFOFF[f]?' off':'')+'" data-f="'+f+'" title="'+f+': '
+  +fmt(D.series[f][i])+' MW of '+fmt(D.capSummerMW[f])+' MW installed">'
+  +'<i class="d" style="background:'+COLOR[f]+'"></i>'+f
+  +' <b class="v">'+CF[f][i].toFixed(0)+'%</b></span>').join('');
+ document.querySelectorAll('.chip2').forEach(el=>el.addEventListener('click',()=>{
+  const f=el.dataset.f; CFOFF[f]=!CFOFF[f]; drawCF(); drawChips(CUR);
+  document.getElementById('cfhead').setAttribute('x1',CX(CUR));
+  document.getElementById('cfhead').setAttribute('x2',CX(CUR));}));
+}
+drawCF();
+let CUR=204;                       // current 5-minute interval index
+function setCur(i){CUR=i;render(i);}
+function render(i){
+ const mins=i*5,hh=String(Math.floor(mins/60)).padStart(2,'0'),mm=String(mins%60).padStart(2,'0');
+ document.getElementById('clock').textContent=hh+':'+mm;
+ let s='Normal',c='s-n';
+ if(mins>=660){s='Conservative Ops Advisory';c='s-a';}
+ if(mins>=998){s='EEA1';c='s-e1';}
+ if(mins>=1027){s='EEA3';c='s-e';}
+ if(mins>=1080){s='EEA2';c='s-e2';}
+ if(mins>=1130){s='EEA1';c='s-e1';}
+ if(mins>=1307){s='Conservative Ops Advisory';c='s-a';}
+ const e=document.getElementById('st');e.textContent=s;e.className='status '+c;
+ const g=D.gen[i],l=D.load[i],imp=l-g;
+ document.getElementById('rg').textContent=fmt(g);
+ document.getElementById('rl').textContent=fmt(l);
+ document.getElementById('ri').textContent=fmt(IMP[i]);
+ document.getElementById('ris').textContent='MW measured · '+fmt(BAND[i])+' MW gap to load';
+ const ch=D.capHours[Math.floor(mins/60)];
+ document.getElementById('rc').textContent=fmt(ch.coal);
+ document.getElementById('head').setAttribute('x1',X(i));document.getElementById('head').setAttribute('x2',X(i));
+ const cfh=document.getElementById('cfhead');
+ if(cfh){cfh.setAttribute('x1',CX(i));cfh.setAttribute('x2',CX(i));}
+ drawChips(i); markJump(i);
+ {const tot=IMP[i]||0;
+  const rows=D.neighbours.map(n=>({n,v:D.nbr[n][i]||0})).sort((a,b)=>b.v-a.v);
+  document.getElementById('nbr').innerHTML=rows.map(r=>
+   '<tr><td>'+(NBL[r.n]||r.n)+'</td><td class="n"'+(r.v<0?' style="color:var(--gray)"':'')+'>'+
+   (r.v>0?'+':'')+fmt(r.v)+'</td><td class="n hs">'+(tot&&r.v>0?(r.v/tot*100).toFixed(0)+'%':'—')+'</td></tr>').join('')
+   +'<tr style="font-weight:650"><td>Net imports</td><td class="n">'+fmt(tot)+'</td><td class="n hs">'+
+   (D.load[i]?(tot/D.load[i]*100).toFixed(0):'0')+'% of load</td></tr>'
+   +(IMPS[i]!==null?'<tr><td style="color:var(--gray)">Net <em>scheduled</em> interchange</td><td class="n" style="color:var(--gray)">'+fmt(IMPS[i])+'</td><td class="n hs" style="color:'+(Math.abs(IMPS[i]-tot)>200?'var(--open)':'var(--gray)')+'">'+(IMPS[i]-tot>0?'+':'')+fmt(IMPS[i]-tot)+' vs actual</td></tr>':'');}
+ let cur=null;for(const a of ANNO)if(mins>=a.m)cur=a;
+ const ae=document.getElementById('anno');
+ if(!cur){ae.className='anno none';ae.innerHTML='<div class="d">No alert active.</div>';}
+ else{ae.className='anno'+(cur.v?'':' u');
+  ae.innerHTML='<div class="t">'+String(Math.floor(cur.m/60)).padStart(2,'0')+':'+String(cur.m%60).padStart(2,'0')+' CDT · '+(cur.v?'verified':'unverified')+'</div><div class="l">'+cur.l+'</div><div class="d">'+cur.d+'</div><div class="src">Source: '+cur.s+'</div>';}
+ document.getElementById('fuels').innerHTML=NPROWS.map(f=>{
+  const mw=(D.series[f]?D.series[f][i]:0), cap=D.capSummerMW[f]||(f==='Storage'?381:null);
+  const cf  = cap ? '<td class="n"'+((mw/cap*100)>100?' style="color:var(--open);font-weight:650"':'')+'>'+(mw/cap*100).toFixed(1)+'%</td>'
+                  : '<td class="na">not published</td>';
+  const np  = cap ? '<td class="n">'+fmt(cap)+'</td>' : '<td class="na">not published</td>';
+  const pct = cap ? '<td class="n hs">'+(cap/TOTNP*100).toFixed(1)+'%</td>' : '<td class="n hs">—</td>';
+  return '<tr><td><span class="fn"><i class="sw" style="background:'+(COLOR[f]||'#c2557a')+'"></i>'+f
+   +'</span></td><td class="n">'+fmt(mw)+'</td>'+cf+np+pct+'</tr>';}).join('')
+ +'<tr class="tot"><td>Total generating</td><td class="n">'+fmt(D.gen[i])
+ +'</td><td class="n">'+(D.gen[i]/TOTNP*100).toFixed(1)+'%</td><td class="n">'+fmt(TOTNP)
+ +'</td><td class="n hs">100.0%</td></tr>';
+ const cm=D.coalM[i],cs=D.coalS[i];
+ document.getElementById('coal').innerHTML=
+  '<tr><td>Self-scheduled</td><td class="n">'+fmt(cs)+'</td><td class="n">'+fmt(ch.coalS)+'</td><td class="n hs">'+(cs/ch.coalS*100).toFixed(0)+'%</td></tr>'+
+  '<tr><td>Market-committed</td><td class="n">'+fmt(cm)+'</td><td class="n">'+fmt(ch.coalM)+'</td><td class="n hs">'+(ch.coalM?(cm/ch.coalM*100).toFixed(0):'—')+'%</td></tr>'+
+  '<tr style="font-weight:650"><td>Total coal</td><td class="n">'+fmt(cm+cs)+'</td><td class="n">'+fmt(ch.coal)+'</td><td class="n hs">'+((cm+cs)/ch.coal*100).toFixed(0)+'%</td></tr>';}
+
+/* ---- hover and drag directly on the charts ------------------------------
+   Moving the pointer across either chart scrubs the whole page: both charts,
+   the readouts, the tables and the alert card all follow the cursor. A
+   tooltip reports the values at that instant. Pointer events cover mouse,
+   touch and pen with one handler. */
+function idxFromEvent(svg, ev, padL, padR){
+  const r=svg.getBoundingClientRect();
+  const vb=(ev.clientX-r.left)/r.width*720;           // client px -> viewBox units
+  const frac=(vb-padL)/(720-padL-padR);
+  return Math.max(0,Math.min(N-1,Math.round(frac*(N-1))));
+}
+function placeTip(tip, svg, ev){
+  const r=svg.getBoundingClientRect();
+  const x=ev.clientX-r.left, y=ev.clientY-r.top;
+  const flip = x > r.width-170;
+  tip.style.left=(flip ? x-12-tip.offsetWidth : x+14)+'px';
+  tip.style.top=Math.max(4,Math.min(r.height-tip.offsetHeight-4,y-10))+'px';
+}
+function hhmm(i){return String(Math.floor(i*5/60)).padStart(2,'0')+':'+String(i*5%60).padStart(2,'0');}
+
+function wireHover(svgId, tipId, padL, padR, body){
+  const svg=document.getElementById(svgId), tip=document.getElementById(tipId);
+  let down=false;
+  const move=ev=>{
+    const i=idxFromEvent(svg,ev,padL,padR);
+    setCur(i);
+    tip.innerHTML=body(i);
+    tip.classList.add('on');
+    placeTip(tip,svg,ev);
+  };
+  svg.addEventListener('pointerenter',move);
+  svg.addEventListener('pointermove',ev=>{ if(ev.pointerType!=='touch'||down) move(ev); });
+  svg.addEventListener('pointerdown',ev=>{ down=true; svg.setPointerCapture(ev.pointerId); move(ev); });
+  svg.addEventListener('pointerup',ev=>{ down=false; });
+  svg.addEventListener('pointerleave',()=>{ down=false; tip.classList.remove('on'); });
+}
+
+wireHover('cfchart','cftip',CPL,CPR,i=>
+  '<div class="th">'+hhmm(i)+' CDT · capacity factor</div>'
+  + CF_F.filter(f=>!CFOFF[f]).map(f=>
+      '<div class="r"><span><i style="background:'+COLOR[f]+'"></i>'+f+'</span>'
+      +'<b>'+CF[f][i].toFixed(0)+'% &middot; '+fmt(D.series[f][i])+' MW</b></div>').join('')
+  || '<div class="r">no resources shown</div>');
+
+wireHover('chart','gentip',PL,PR,i=>
+  '<div class="th">'+hhmm(i)+' CDT</div>'
+  + STACK.slice().reverse().filter(f=>D.series[f][i]>0).map(f=>
+      '<div class="r"><span><i style="background:'+COLOR[f]+'"></i>'+f+'</span><b>'
+      +fmt(D.series[f][i])+' MW</b></div>').join('')
+  + '<div class="r"><span><i style="background:#7d97ae"></i>Imports</span><b>'+fmt(IMP[i])+' MW</b></div>'
+  + '<div class="r" style="border-top:1px solid #4a4844;margin-top:4px;padding-top:4px"><span>Load</span><b>'
+  + fmt(D.load[i])+' MW</b></div>');
+/* Jump-to-moment navigation. These are the narrative beats of the day, so
+   clicking through them in order walks a reader through the argument without
+   any prose. Replaces autoplay, which only animated a chart already fully
+   drawn on screen. */
+const JUMPS=[
+ {m:180,  t:"03:00", l:"Wind peak",        note:"723 MW, 55% CF"},
+ {m:540,  t:"09:00", l:"Wind below 10%",   note:"152 MW and falling"},
+ {m:900,  t:"15:00", l:"Coal at full",     note:"2,098 MW available"},
+ {m:960,  t:"16:00", l:"Coal capacity lost", note:"-481 MW market coal", lvl:"e1"},
+ {m:998,  t:"16:38", l:"EEA1",             note:"reserves at risk", lvl:"e1"},
+ {m:1027, t:"17:07", l:"EEA3",             note:"reserves below minimum", lvl:"e3"},
+ {m:1080, t:"18:00", l:"Down to EEA2",     note:"imports 1,294 MW"},
+ {m:1140, t:"19:00", l:"Peak load",        note:"5,070 MW"},
+ {m:1307, t:"21:47", l:"Alert ends",       note:"advisory continues"}];
+
+document.getElementById('jumps').innerHTML=JUMPS.map(j=>
+ '<button class="jump" data-i="'+Math.round(j.m/5)+'"'+(j.lvl?' data-lvl="'+j.lvl+'"':'')+
+ ' title="'+j.note+'"><b>'+j.t+'</b><span>'+j.l+'</span></button>').join('');
+
+document.querySelectorAll('.jump').forEach(b=>b.addEventListener('click',()=>{
+ setCur(+b.dataset.i);
+ b.scrollIntoView({block:'nearest',inline:'nearest'});
+}));
+
+// highlight whichever beat the scrub position currently sits on or after
+function markJump(i){
+ if(typeof JUMPS==="undefined") return;   // not wired yet
+ let active=-1;
+ JUMPS.forEach((j,k)=>{ if(i>=Math.round(j.m/5)) active=k; });
+ document.querySelectorAll('.jump').forEach((b,k)=>b.classList.toggle('on',k===active));
+}
+
+/* initial paint - last, so every const above is initialised */
+render(CUR);
+</script></body></html>
